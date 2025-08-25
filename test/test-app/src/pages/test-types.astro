@@ -1,0 +1,60 @@
+---
+// Test TypeScript type imports
+import type { 
+  EthereumCommentsProps,
+  ThemeConfig,
+  EditorConfig 
+} from 'ecp-astro';
+import { EthereumComments } from 'ecp-astro';
+
+// Test that types work correctly
+const customTheme: ThemeConfig = {
+  mode: 'auto',
+  primaryColor: '#3b82f6',
+  backgroundColor: '#ffffff',
+  textColor: '#1f2937',
+  borderColor: '#e5e7eb',
+  fontFamily: 'Inter, system-ui, sans-serif'
+};
+
+const editorConfig: EditorConfig = {
+  placeholder: 'Share your thoughts...',
+  autoFocus: false,
+  maxLength: 5000,
+  allowUploads: false
+};
+
+const props: EthereumCommentsProps = {
+  uri: "https://example.com/typed-test",
+  useCurrentUrl: false,
+  theme: customTheme,
+  showEditor: true,
+  editorConfig: editorConfig,
+  className: "custom-comments"
+};
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Type Test - ECP Astro</title>
+  </head>
+  <body>
+    <main>
+      <h1>TypeScript Types Test</h1>
+      <p>This page tests that all TypeScript types are properly exported and working.</p>
+      
+      <EthereumComments {...props} />
+    </main>
+  </body>
+</html>
+
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+</style>

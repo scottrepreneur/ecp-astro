@@ -1,0 +1,57 @@
+---
+import type { EthereumCommentsEmbedProps } from "../types";
+
+export interface Props extends EthereumCommentsEmbedProps {}
+
+const {
+  uri,
+  useCurrentUrl = true,
+  theme = { mode: "light" },
+  className = "",
+} = Astro.props;
+
+// Generate unique ID for React root
+const rootId = `ecp-embed-${Math.random().toString(36).substr(2, 9)}`;
+
+// Prepare props for client component
+const clientProps = {
+  uri,
+  useCurrentUrl,
+  theme,
+  rootId,
+};
+---
+
+<div
+  id={rootId}
+  class={`ethereum-comments-embed ${className}`}
+  data-ecp-props={JSON.stringify(clientProps)}
+>
+  <div class="ecp-loading">Loading comments...</div>
+</div>
+
+<script>
+  import { mountCommentsEmbed } from "./client/comments-embed.tsx";
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const embedElements = document.querySelectorAll("[data-ecp-props]");
+
+    embedElements.forEach((element) => {
+      const props = JSON.parse(element.dataset.ecpProps);
+      mountCommentsEmbed(props);
+    });
+  });
+</script>
+
+<style>
+  .ethereum-comments-embed {
+    width: 100%;
+    min-height: 200px;
+  }
+
+  .ecp-loading {
+    padding: 2rem;
+    text-align: center;
+    color: #6b7280;
+  }
+</style>

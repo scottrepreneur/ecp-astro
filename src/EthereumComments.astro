@@ -1,0 +1,117 @@
+---
+import type { EthereumCommentsProps } from "../types";
+import EthereumCommentsEmbed from "./EthereumCommentsEmbed.astro";
+import EthereumCommentsEditor from "./EthereumCommentsEditor.astro";
+
+export interface Props extends EthereumCommentsProps {}
+
+const {
+  uri,
+  useCurrentUrl = true,
+  theme = { mode: "light" },
+  showEditor = false,
+  editorConfig = {},
+  className = "",
+  containerStyle = {},
+} = Astro.props;
+
+// Generate unique ID for this instance
+const instanceId = `ecp-${Math.random().toString(36).substr(2, 9)}`;
+---
+
+<div
+  class={`ethereum-comments-container ${className}`}
+  style={containerStyle}
+  data-instance-id={instanceId}
+>
+  <!-- Comments Display -->
+  <EthereumCommentsEmbed
+    uri={uri}
+    useCurrentUrl={useCurrentUrl}
+    theme={theme}
+    className="ecp-embed"
+  />
+
+  <!-- Optional Editor -->
+  {
+    showEditor && (
+      <div class="ecp-editor-wrapper">
+        <button class="ecp-add-comment-btn" data-editor-toggle={instanceId}>
+          Add Comment
+        </button>
+
+        <div
+          class="ecp-editor-container"
+          data-editor-container={instanceId}
+          style="display: none;"
+        >
+          <EthereumCommentsEditor
+            editorConfig={editorConfig}
+            className="ecp-editor"
+          />
+        </div>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .ethereum-comments-container {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .ecp-editor-wrapper {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .ecp-add-comment-btn {
+    padding: 0.75rem 1.5rem;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  .ecp-add-comment-btn:hover {
+    background-color: #2563eb;
+  }
+
+  .ecp-editor-container {
+    margin-top: 1rem;
+    padding: 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    background-color: #ffffff;
+  }
+</style>
+
+<script>
+  // Handle editor toggle
+  document.addEventListener("DOMContentLoaded", () => {
+    const containers = document.querySelectorAll("[data-instance-id]");
+
+    containers.forEach((container) => {
+      const instanceId = container.dataset.instanceId;
+      const toggleBtn = container.querySelector(
+        `[data-editor-toggle="${instanceId}"]`
+      );
+      const editorContainer = container.querySelector(
+        `[data-editor-container="${instanceId}"]`
+      );
+
+      if (toggleBtn && editorContainer) {
+        toggleBtn.addEventListener("click", () => {
+          const isVisible = editorContainer.style.display !== "none";
+          editorContainer.style.display = isVisible ? "none" : "block";
+          toggleBtn.textContent = isVisible ? "Add Comment" : "Cancel";
+        });
+      }
+    });
+  });
+</script>

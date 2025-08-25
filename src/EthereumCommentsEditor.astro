@@ -1,0 +1,50 @@
+---
+import type { EthereumCommentsEditorProps } from "../types";
+
+export interface Props extends EthereumCommentsEditorProps {}
+
+const { editorConfig = {}, onSubmit, className = "" } = Astro.props;
+
+// Generate unique ID for React root
+const rootId = `ecp-editor-${Math.random().toString(36).substr(2, 9)}`;
+
+// Prepare props for client component
+const clientProps = {
+  editorConfig,
+  onSubmit,
+  rootId,
+};
+---
+
+<div
+  id={rootId}
+  class={`ethereum-comments-editor ${className}`}
+  data-ecp-editor-props={JSON.stringify(clientProps)}
+>
+  <div class="ecp-editor-loading">Initializing editor...</div>
+</div>
+
+<script>
+  import { mountCommentsEditor } from "./client/comments-editor.tsx";
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const editorElements = document.querySelectorAll("[data-ecp-editor-props]");
+
+    editorElements.forEach((element) => {
+      const props = JSON.parse(element.dataset.ecpEditorProps);
+      mountCommentsEditor(props);
+    });
+  });
+</script>
+
+<style>
+  .ethereum-comments-editor {
+    width: 100%;
+    min-height: 150px;
+  }
+
+  .ecp-editor-loading {
+    padding: 1rem;
+    color: #6b7280;
+  }
+</style>

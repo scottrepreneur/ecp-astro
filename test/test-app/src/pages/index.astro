@@ -1,0 +1,73 @@
+---
+// Test page for ecp-astro components
+import { EthereumComments } from 'ecp-astro';
+import EthereumCommentsEmbed from 'ecp-astro/embed';
+import EthereumCommentsEditor from 'ecp-astro/editor';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ECP Astro Test</title>
+  </head>
+  <body>
+    <main>
+      <h1>ECP Astro Component Test</h1>
+      
+      <section>
+        <h2>Full Component (Display + Editor)</h2>
+        <EthereumComments 
+          uri="https://example.com/test-article"
+          useCurrentUrl={false}
+          showEditor={true}
+          theme={{ mode: 'light' }}
+        />
+      </section>
+
+      <section style="margin-top: 4rem;">
+        <h2>Embed Only Component</h2>
+        <EthereumCommentsEmbed 
+          uri="https://example.com/test-article-2"
+          theme={{ mode: 'dark' }}
+        />
+      </section>
+
+      <section style="margin-top: 4rem;">
+        <h2>Editor Only Component</h2>
+        <EthereumCommentsEditor 
+          editorConfig={{
+            placeholder: 'Test comment editor...',
+            maxLength: 1000
+          }}
+        />
+      </section>
+    </main>
+  </body>
+</html>
+
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+  
+  section {
+    border: 1px solid #e5e7eb;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 2rem;
+  }
+  
+  h1 {
+    color: #1f2937;
+  }
+  
+  h2 {
+    color: #374151;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+</style>

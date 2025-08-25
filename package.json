@@ -1,0 +1,59 @@
+{
+  "name": "ecp-astro",
+  "version": "1.0.0",
+  "description": "Drop-in Ethereum Comments Protocol integration for Astro blogs",
+  "type": "module",
+  "main": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./embed": "./src/EthereumCommentsEmbed.astro",
+    "./editor": "./src/EthereumCommentsEditor.astro",
+    "./full": "./src/EthereumComments.astro"
+  },
+  "files": [
+    "src",
+    "index.ts",
+    "types"
+  ],
+  "keywords": [
+    "astro",
+    "astro-component",
+    "ethereum",
+    "comments",
+    "web3",
+    "ecp"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@ecp.eth/sdk": "^0.0.27",
+    "@ecp.eth/react-editor": "^0.0.7"
+  },
+  "peerDependencies": {
+    "astro": "^4.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "viem": "^2.0.0",
+    "wagmi": "^2.0.0",
+    "@tanstack/react-query": "^5.0.0",
+    "@tanstack/query-core": "^5.0.0"
+  },
+  "scripts": {
+    "test": "vitest --config test/vitest.config.ts",
+    "test:run": "vitest run --config test/vitest.config.ts",
+    "test:ui": "vitest --ui --config test/vitest.config.ts",
+    "test:coverage": "vitest --coverage --config test/vitest.config.ts",
+    "test:build": "cd test/test-app && bun install && bun run build",
+    "test:integration": "vitest run --config test/vitest.config.integration.ts",
+    "test:clean": "rm -rf test/test-app/node_modules test/test-app/dist test/test-app/.astro test/test-app/bun.lock"
+  },
+  "devDependencies": {
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "typescript": "^5.0.0",
+    "vitest": "^1.0.0",
+    "@vitest/ui": "^1.0.0",
+    "@vitest/coverage-v8": "^1.0.0",
+    "jsdom": "^23.0.0"
+  }
+}
