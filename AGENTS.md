@@ -36,8 +36,10 @@ The Astro components generate unique IDs and pass props via data attributes, whi
 bun install
 
 # Testing
+bun run type-check     # Check TypeScript types only
 bun run test           # Run unit tests in watch mode
 bun run test:run       # Run unit tests once
+bun run test:types     # Check TypeScript types AND run tests
 bun run test:ui        # Interactive test UI
 bun run test:coverage  # Test coverage report
 bun run test:build     # Build test Astro app to verify integration

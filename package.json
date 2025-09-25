@@ -1,19 +1,22 @@
 {
   "name": "ecp-astro",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "Drop-in Ethereum Comments Protocol integration for Astro blogs",
   "type": "module",
-  "main": "./index.ts",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./index.ts",
-    "./embed": "./src/EthereumCommentsEmbed.astro",
-    "./editor": "./src/EthereumCommentsEditor.astro",
-    "./full": "./src/EthereumComments.astro"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./embed": "./dist/src/EthereumCommentsEmbed.astro",
+    "./editor": "./dist/src/EthereumCommentsEditor.astro",
+    "./full": "./dist/src/EthereumComments.astro"
   },
   "files": [
-    "src",
-    "index.ts",
-    "types"
+    "dist",
+    "README.md"
   ],
   "keywords": [
     "astro",
@@ -23,7 +26,16 @@
     "web3",
     "ecp"
   ],
-  "author": "",
+  "author": "scottrepreneur <me@scottrepreneur.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/scottrepreneur/ecp-astro.git"
+  },
+  "bugs": {
+    "type": "git",
+    "url": "https://github.com/scottrepreneur/ecp-astro/issues"
+  },
+  "homepage": "https://github.com/scottrepreneur/ecp-astro#readme",
   "license": "MIT",
   "dependencies": {
     "@ecp.eth/sdk": "^0.0.27",
@@ -39,10 +51,15 @@
     "@tanstack/query-core": "^5.0.0"
   },
   "scripts": {
+    "build": "tsc && cp -r src/*.astro dist/src/ 2>/dev/null || true",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run clean && npm run build && npm run test:run",
+    "type-check": "tsc --noEmit",
     "test": "vitest --config test/vitest.config.ts",
     "test:run": "vitest run --config test/vitest.config.ts",
     "test:ui": "vitest --ui --config test/vitest.config.ts",
     "test:coverage": "vitest --coverage --config test/vitest.config.ts",
+    "test:types": "tsc --noEmit && vitest run --config test/vitest.config.ts",
     "test:build": "cd test/test-app && bun install && bun run build",
     "test:integration": "vitest run --config test/vitest.config.integration.ts",
     "test:clean": "rm -rf test/test-app/node_modules test/test-app/dist test/test-app/.astro test/test-app/bun.lock"

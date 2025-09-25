@@ -1,0 +1,30 @@
+# Source files (only dist/ should be published)
+src/
+types/
+index.ts
+tsconfig.json
+
+# Development and testing
+test/
+*.test.ts
+*.test.tsx
+*.spec.ts
+*.spec.tsx
+vitest.config.ts
+coverage/
+
+# Development dependencies and configs
+.vscode/
+.git/
+.gitignore
+.github/
+*.log
+node_modules/
+
+# Documentation that's not README
+docs/
+AGENTS.md
+CLAUDE.md
+
+# Build artifacts from test app
+test-app/

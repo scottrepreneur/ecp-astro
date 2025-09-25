@@ -47,16 +47,21 @@ function CommentsEditorWrapper({
     }
   };
 
+  const editorProps: any = {
+    ref: editorRef,
+    placeholder: editorConfig.placeholder || "Write your comment...",
+    suggestions,
+    autoFocus: editorConfig.autoFocus
+  };
+
+  if (uploads) {
+    editorProps.uploads = uploads;
+  }
+
   return (
     <QueryClientProvider client={queryClient}>
       <div className="ecp-editor-wrapper">
-        <Editor
-          ref={editorRef}
-          placeholder={editorConfig.placeholder || "Write your comment..."}
-          suggestions={suggestions}
-          uploads={uploads}
-          autoFocus={editorConfig.autoFocus}
-        />
+        <Editor {...editorProps} />
         <div className="ecp-editor-actions">
           <button 
             onClick={handleSubmit}
